@@ -63,6 +63,77 @@ export const updateTask = async (data) => {
         return res.json();
 };
 
+/* ---------- Patients ---------- */
+
+export const getPatients = async () => {
+    const response = await fetch(
+        `http://localhost:8080/api/patients`,
+        { headers: authHeaders() }
+    );
+    return response.json();
+};
+
+export const addPatient = async (data) => {
+    const response = await fetch(
+        `http://localhost:8080/api/patients`,
+        {
+            method: 'POST',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(data)
+        }
+    );
+    return response.json();
+};
+
+export const updatePatient = async (data) => {
+    const response = await fetch(
+        `http://localhost:8080/api/patients/${data._id}`,
+        {
+            method: 'PUT',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(data)
+        }
+    );
+    return response.json();
+};
+
+export const deletePatient = async (id) => {
+    return fetch(
+        `http://localhost:8080/api/patients/${id}`,
+        { method: 'DELETE', headers: authHeaders() }
+    );
+};
+
+/* ---------- Beds ---------- */
+
+export const getBeds = async () => {
+    const response = await fetch(
+        `http://localhost:8080/api/beds`,
+        { headers: authHeaders() }
+    );
+    return response.json();
+};
+
+export const allocateBed = async (bedId, patientId) => {
+    const response = await fetch(
+        `http://localhost:8080/api/beds/${bedId}/allocate`,
+        {
+            method: 'PUT',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ patientId })
+        }
+    );
+    return response.json();
+};
+
+export const freeBed = async (bedId) => {
+    const response = await fetch(
+        `http://localhost:8080/api/beds/${bedId}/free`,
+        { method: 'PUT', headers: authHeaders() }
+    );
+    return response.json();
+};
+
 export const login = async (username, password) => {
     const response = await fetch('http://localhost:8080/api/users', {
         headers: {

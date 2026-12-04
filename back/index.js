@@ -3,6 +3,8 @@ import express from 'express';
 import cors from 'cors';
 import authenticate from './authenticate';
 import tasksRouter from './api/tasks';
+import patientsRouter from './api/patients';
+import bedsRouter from './api/beds';
 import usersRouter from './api/users';
 import './db';
 
@@ -26,6 +28,8 @@ app.use(cors());
 app.use(express.static('public'));
 app.use(express.json());
 app.use('/api/tasks', authenticate, tasksRouter);
+app.use('/api/patients', authenticate, patientsRouter);
+app.use('/api/beds', authenticate, bedsRouter);
 app.use('/api/users', usersRouter);
 app.use(errHandler);
 
