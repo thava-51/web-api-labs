@@ -10,16 +10,14 @@ const authHeaders = (extra = {}) => {
 };
 
 export const getTasks = async () => {
-    const res = await fetch(
-        `http://localhost:8080/api/tasks`,
-        {
-            headers: authHeaders()
+    const response = await fetch(
+        `http://localhost:8080/api/tasks`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
         }
     )
-    if (!res.ok) {
-        throw new Error(`Unable to get tasks (${res.status})`);
-    }
-    return res.json();
+    return response.json();
 };
 
 export const addTask = async(data) => {
@@ -27,7 +25,10 @@ export const addTask = async(data) => {
         `http://localhost:8080/api/tasks`,
         {
             method: 'POST',
-            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
             body: JSON.stringify(data)
         }
     )
@@ -39,7 +40,9 @@ export const deleteTask = async (id) => {
         `http://localhost:8080/api/tasks/${id}`,
         {
             method: 'DELETE',
-            headers: authHeaders()
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
         }
     )
     return res;
@@ -50,7 +53,10 @@ export const updateTask = async (data) => {
         `http://localhost:8080/api/tasks/${data._id}`,
         {
             method: 'PUT',
-            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
             body: JSON.stringify(data)
         }
     )
