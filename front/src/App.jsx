@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid';
 import { Typography } from "@mui/material";
 import Container from '@mui/material/Container';
 import './App.css';
+import Header from "./components/SiteHeader";
 
 const App = () => {
   return (

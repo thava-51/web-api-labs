@@ -1,8 +1,25 @@
+// The /api/tasks routes are protected by the authenticate middleware,
+// so every request must carry the JWT from local storage.
+// Note: the login endpoint returns the token already prefixed with "BEARER ",
+// and that whole string is what gets stored, so only add a prefix if it is missing.
+const authHeaders = (extra = {}) => {
+    const token = localStorage.getItem("token");
+    if (!token) return { ...extra };
+    const value = /^bearer /i.test(token) ? token : `Bearer ${token}`;
+    return { ...extra, Authorization: value };
+};
+
 export const getTasks = async () => {
-    const  res = await fetch(
-        `http://localhost:8080/api/tasks`
+    const res = await fetch(
+        `http://localhost:8080/api/tasks`,
+        {
+            headers: authHeaders()
+        }
     )
-        return res.json();
+    if (!res.ok) {
+        throw new Error(`Unable to get tasks (${res.status})`);
+    }
+    return res.json();
 };
 
 export const addTask = async(data) => {
@@ -10,9 +27,7 @@ export const addTask = async(data) => {
         `http://localhost:8080/api/tasks`,
         {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify(data)
         }
     )
@@ -23,7 +38,8 @@ export const deleteTask = async (id) => {
     const res =  fetch(
         `http://localhost:8080/api/tasks/${id}`,
         {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: authHeaders()
         }
     )
     return res;
@@ -34,9 +50,7 @@ export const updateTask = async (data) => {
         `http://localhost:8080/api/tasks/${data._id}`,
         {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify(data)
         }
     )

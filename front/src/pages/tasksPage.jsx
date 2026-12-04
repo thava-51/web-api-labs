@@ -10,9 +10,15 @@ function TasksPage() {
   const [taskState, setTaskState] = useState({ tasks: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
-    });
+    getTasks()
+      .then(tasks => {
+        // Guard against an error payload so a failed request cannot crash the render.
+        setTaskState({ tasks: Array.isArray(tasks) ? tasks : [] });
+      })
+      .catch(error => {
+        console.error(error);
+        setTaskState({ tasks: [] });
+      });
   }, []);
 
   const [formState, setFormState] = useState({
